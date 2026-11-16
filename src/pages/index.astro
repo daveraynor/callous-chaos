@@ -1,11 +1,432 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const work = [
+  {
+    period: '2024 – 2026',
+    role: 'Senior Software Engineer',
+    company: 'BusPatrol',
+    url: '',
+  },
+  {
+    period: '2020 – 2023',
+    role: 'Software Engineer',
+    company: 'Previous Company',
+    url: '#',
+  },
+  {
+    period: '2017 – 2020',
+    role: 'Frontend Developer',
+    company: 'Earlier Company',
+    url: '#',
+  },
+  {
+    period: '2015 – 2017',
+    role: 'Junior Developer',
+    company: 'First Company',
+    url: '#',
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Dave Raynor">
+  <main>
+
+    <!-- ── Header: logo + nav ── -->
+    <header class="site-header">
+      <a class="logo" href="#">
+        <div class="logo-mark">
+          <span class="logo-mark-letter">D</span>
+        </div>
+        <div class="logo-name">
+          <span class="logo-first">Dave</span>
+          <span class="logo-last">Raynor</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="site-nav">
+          <li><a href="#work" class="active">Work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <p class="hero-eyebrow">Senior Front-End Engineer</p>
+
+      <h1 class="hero-headline">
+        Building things<br />
+        that feel as good<br />
+        as they <em>work.</em>
+      </h1>
+
+      <p class="hero-bio">
+        Senior Front-End Engineer specializing in design systems as a product, UI
+        primitives, and design-to-engineering translation. 10+ years of production
+        experience building reusable component libraries, owning design systems
+        end-to-end, and leading web performance initiatives at scale.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn-primary" href="#work">View my work</a>
+        <a class="btn-ghost" href="#contact">Get in touch →</a>
+        <span class="avail-pill">
+          <span class="avail-dot"></span>
+          Available for new projects
+        </span>
+      </div>
+    </section>
+
+    <!-- ── Work ── -->
+    <section id="work">
+      <h2 class="section-label">Work</h2>
+      <ul class="work-list">
+        {work.map(({ period, role, company, url }) => (
+          <li class="work-item">
+            <span class="work-period">{period}</span>
+            <div class="work-detail">
+              <span class="work-role">{role}</span>
+              <a href={url} class="work-co">{company}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact">
+      <h2 class="section-label">Contact</h2>
+      <ul class="contact-list">
+        <li class="contact-row">
+          <span class="contact-key">Email</span>
+          <span class="contact-val">your@email.com</span>
+        </li>
+        <li class="contact-row">
+          <span class="contact-key">GitHub</span>
+          <a href="https://github.com/username" class="contact-val">github.com/username</a>
+        </li>
+        <li class="contact-row">
+          <span class="contact-key">LinkedIn</span>
+          <a href="https://linkedin.com/in/username" class="contact-val">linkedin.com/in/username</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
 </Layout>
+
+<style>
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark-letter {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    color: #fff;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .logo-name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .logo-first {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+    color: var(--fg);
+    line-height: 1;
+  }
+
+  .logo-last {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+    color: var(--fg);
+    line-height: 1;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+
+  .site-nav a:hover,
+  .site-nav a.active {
+    color: var(--accent);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    margin-bottom: 72px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+
+  .hero-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(38px, 9vw, 62px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.72;
+    color: var(--fg);
+    max-width: 480px;
+    margin: 0 0 32px;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    transition: opacity 0.12s;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+
+  .btn-ghost {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+
+  .btn-ghost:hover {
+    color: var(--fg);
+  }
+
+  .avail-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 5px 11px;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    margin-left: auto;
+  }
+
+  .avail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4caf7d;
+    flex-shrink: 0;
+  }
+
+  /* ── Sections ── */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── Work ── */
+  .work-list {
+    list-style: none;
+    margin: 0 0 52px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .work-item {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 0 20px;
+    align-items: baseline;
+  }
+
+  .work-period {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .work-role {
+    font-size: 14.5px;
+    font-weight: 400;
+  }
+
+  .work-co {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+
+  .work-co:hover {
+    color: var(--accent);
+  }
+
+  /* ── Contact ── */
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 0 20px;
+    align-items: baseline;
+  }
+
+  .contact-key {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .contact-val {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--fg);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+
+  a.contact-val:hover {
+    color: var(--accent);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 520px) {
+    .site-nav { gap: 16px; }
+    .avail-pill { margin-left: 0; }
+  }
+
+  @media (max-width: 460px) {
+    main { padding: 40px 20px 72px; }
+
+    .work-item {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .contact-row {
+      grid-template-columns: 1fr;
+      gap: 1px;
+    }
+  }
+</style>

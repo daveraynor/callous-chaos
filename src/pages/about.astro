@@ -1,0 +1,480 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  {
+    title: 'Project Title',
+    category: 'Design System',
+    year: '2026',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['React', 'TypeScript', 'CSS'],
+    url: '#',
+    status: 'case-study',
+  },
+  {
+    title: 'Project Title',
+    category: 'Web App',
+    year: '2025',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['Astro', 'Tailwind'],
+    url: '#',
+    status: 'live',
+  },
+  {
+    title: 'Project Title',
+    category: 'Component Library',
+    year: '2024',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['Storybook', 'React', 'Figma'],
+    url: '#',
+    status: 'case-study',
+  },
+  {
+    title: 'Project Title',
+    category: 'Design System',
+    year: '2023',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['Tokens', 'React', 'Docs'],
+    url: '#',
+    status: 'private',
+  },
+  {
+    title: 'Project Title',
+    category: 'E-commerce',
+    year: '2022',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['Next.js', 'Shopify'],
+    url: '#',
+    status: 'live',
+  },
+  {
+    title: 'Project Title',
+    category: 'Mobile App',
+    year: '2021',
+    description: 'A short description of what this project is and what problem it solved. Keep it to two or three sentences max.',
+    tags: ['React Native', 'TypeScript'],
+    url: '#',
+    status: 'case-study',
+  },
+];
+
+const statusLabel: Record<string, string> = {
+  'live':       'Live',
+  'case-study': 'Case study',
+  'private':    'Private',
+};
+---
+
+<Layout title="About — Dave Raynor">
+  <main>
+
+    <!-- ── Header ── -->
+    <header class="site-header">
+      <a class="logo" href="/">
+        <div class="logo-mark">
+          <span class="logo-mark-letter">D</span>
+        </div>
+        <div class="logo-name">
+          <span class="logo-first">Dave</span>
+          <span class="logo-last">Raynor</span>
+        </div>
+      </a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="/">Work</a></li>
+          <li><a href="/about" class="active">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ── Intro ── -->
+    <section class="intro">
+      <p class="intro-eyebrow">About</p>
+      <h1 class="intro-headline">
+        Craft, systems,<br />and the space<br />between <em>design & code.</em>
+      </h1>
+      <p class="intro-bio">
+        I'm a Senior Front-End Engineer based in Detroit, Michigan with 10+ years
+        building design systems, component libraries, and high-performance web products.
+        I sit at the intersection of design and engineering — translating intent into
+        interfaces that are consistent, accessible, and built to last.
+      </p>
+    </section>
+
+    <!-- ── Projects ── -->
+    <section class="projects-section">
+      <h2 class="section-label">Projects</h2>
+
+      <ul class="project-grid">
+        {projects.map(({ title, category, year, description, tags, url, status }) => (
+          <li>
+            <a class="project-card" href={url}>
+
+              <!-- Thumbnail placeholder -->
+              <div class="card-thumb">
+                <div class="thumb-inner">
+                  <span class="thumb-label">{category}</span>
+                </div>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">{category}</span>
+                  <span class="card-year">{year}</span>
+                </div>
+
+                <h3 class="card-title">{title}</h3>
+                <p class="card-desc">{description}</p>
+
+                <div class="card-footer">
+                  <ul class="card-tags">
+                    {tags.map(tag => <li class="tag">{tag}</li>)}
+                  </ul>
+                  <span class={`card-status status-${status}`}>
+                    {statusLabel[status]}
+                  </span>
+                </div>
+              </div>
+
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark-letter {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    color: #fff;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .logo-name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .logo-first {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+    color: var(--fg);
+    line-height: 1;
+  }
+
+  .logo-last {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+    color: var(--fg);
+    line-height: 1;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+
+  .site-nav a:hover,
+  .site-nav a.active {
+    color: var(--accent);
+  }
+
+  /* ── Intro ── */
+  .intro {
+    margin-bottom: 72px;
+  }
+
+  .intro-eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+
+  .intro-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(32px, 8vw, 54px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+
+  .intro-headline em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .intro-bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.72;
+    color: var(--fg);
+    max-width: 480px;
+    margin: 0;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── Project grid ── */
+  .projects-section {
+    margin-bottom: 0;
+  }
+
+  .project-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ── Project card ── */
+  .project-card {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  /* Thumbnail */
+  .card-thumb {
+    background: var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    flex-shrink: 0;
+  }
+
+  .thumb-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .thumb-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  /* Card body */
+  .card-body {
+    padding: 18px 18px 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-category {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-year {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--fg);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .card-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .card-status {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-live {
+    color: #2d7a52;
+    background: rgba(45,122,82,0.1);
+  }
+
+  .status-case-study {
+    color: var(--accent);
+    background: rgba(29,82,64,0.08);
+  }
+
+  .status-private {
+    color: var(--muted);
+    background: var(--rule);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 520px) {
+    .site-nav { gap: 16px; }
+  }
+
+  @media (max-width: 460px) {
+    main { padding: 40px 20px 72px; }
+
+    .project-card {
+      grid-template-columns: 1fr;
+    }
+
+    .card-thumb {
+      min-height: 80px;
+    }
+
+    .card-body {
+      padding: 0 16px 16px;
+    }
+  }
+</style>
